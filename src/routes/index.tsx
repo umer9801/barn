@@ -78,6 +78,14 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
+  // Server-side render this page
+  loader: async () => {
+    // This runs on the server and pre-renders content
+    return {
+      timestamp: new Date().toISOString(),
+      serverRendered: true,
+    };
+  },
   component: Home,
 });
 

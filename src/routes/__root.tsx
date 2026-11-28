@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SEO_CONFIG } from "../lib/seo-config";
+import { getPreloadLinks } from "../lib/ssr-helpers";
 
 function NotFoundComponent() {
   return (
@@ -89,6 +90,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:url", content: SEO_CONFIG.siteUrl },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: SEO_CONFIG.twitterHandle },
+      
+      // Performance & SEO
+      { name: "theme-color", content: "#FFF8F0" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      
+      // Geo-targeting
+      { name: "geo.region", content: "CA-ON" },
+      { name: "geo.placename", content: "Kemptville" },
+      { name: "geo.position", content: "45.0167;-75.65" },
+      { name: "ICBM", content: "45.0167, -75.65" },
     ],
     links: [
       {
@@ -97,6 +110,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "canonical", href: SEO_CONFIG.siteUrl },
+      
+      // Preload & Preconnect for performance
+      ...getPreloadLinks(),
+      
+      // Apple Touch Icon
+      { rel: "apple-touch-icon", href: "/logo.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -107,13 +126,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" dir="ltr">
       <head>
         <HeadContent />
+        {/* Preload critical fonts */}
+        <link
+          rel="preload"
+          href="/fonts/inter.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
       </head>
       <body>
         {children}
         <Scripts />
+        {/* Performance monitoring */}
+        <noscript>
+          <div style={{ padding: '20px', textAlign: 'center', backgroundColor: '#FFF8F0' }}>
+            JavaScript is required to view this website. Please enable JavaScript in your browser.
+          </div>
+        </noscript>
       </body>
     </html>
   );

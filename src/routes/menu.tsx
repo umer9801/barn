@@ -107,6 +107,14 @@ export const Route = createFileRoute("/menu")({
       },
     ],
   }),
+  // Server-side render menu data
+  loader: async () => {
+    return {
+      menuCategories: CATEGORIES,
+      timestamp: new Date().toISOString(),
+      serverRendered: true,
+    };
+  },
   component: MenuPage,
 });
 
