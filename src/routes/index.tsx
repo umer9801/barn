@@ -13,6 +13,7 @@ import { DirectOrderDiscountPopup } from "@/components/site/DirectOrderDiscountP
 import { DirectOrderDiscountBanner } from "@/components/site/DirectOrderDiscountBanner";
 import { Clock, MapPin, Sparkles, Users, ShoppingBag, ArrowRight } from "lucide-react";
 import { IMG, SIGNATURES, CONTACT } from "@/lib/site-data";
+import { generateMetaTags, generateCanonicalLink, generateStructuredData, SEO_CONFIG } from "@/lib/seo-config";
 import img7 from "@/assets/7.jpeg";
 import img8 from "@/assets/8.jpeg";
 import img9 from "@/assets/9.jpeg";
@@ -30,17 +31,50 @@ import pizza3 from "@/assets/pizza3.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "Kemptville Dairy Barn — Soft Serve, Burgers & Poutine" },
+    meta: generateMetaTags({
+      title: "Kemptville Dairy Barn — Best Ice Cream, Pizza, Burgers & Poutine Near Ottawa",
+      description: "Fresh roadside food in Kemptville, ON near Ottawa. Soft serve ice cream, loaded poutine, juicy burgers, hot fresh pizza (pepperoni, cheese, Canadian, vegetarian), hot dogs, thick milkshakes. Family-owned, locally loved. 25% off pizza with direct orders. Instagram-worthy comfort food. Order for pickup or delivery through DoorDash & Valley Eats. Open 11 AM - 9 PM daily.",
+      keywords: [
+        "ice cream near me Ottawa", 
+        "best poutine near me", 
+        "burgers Kemptville Ontario", 
+        "soft serve Ontario", 
+        "family restaurant near Ottawa",
+        "pizza near me Kemptville",
+        "best pizza Ontario",
+        "pepperoni pizza delivery",
+        "cheese pizza Kemptville",
+        "Canadian pizza",
+        "all dressed pizza Ontario",
+        "vegetarian pizza near me",
+        "pizza delivery Kemptville",
+        "fresh pizza Ontario",
+        "roadside restaurant Kemptville",
+        "food delivery near me Ottawa area",
+        "comfort food Ontario",
+        "must try restaurants Kemptville",
+        "foodie spot near Ottawa",
+        "Instagram worthy food",
+        "local favorite restaurant",
+        "cheap eats Ontario",
+        "quick bites near me",
+        "takeout Kemptville",
+        "late night food",
+        "dessert near me"
+      ],
+      ogTitle: "Kemptville Dairy Barn — Fresh Ice Cream, Pizza, Burgers & Poutine Near Ottawa",
+      ogDescription: "Premium roadside food in Kemptville. Soft serve, pizza, poutine, burgers & shakes. 25% off pizza on direct orders! Voted local favorite.",
+      canonical: "/",
+    }),
+    links: [generateCanonicalLink("/")],
+    scripts: [
       {
-        name: "description",
-        content:
-          "Roadside soft serve, loaded poutine, juicy burgers and thick shakes in Kemptville, Ontario. Big flavour, zero boring.",
+        type: "application/ld+json",
+        children: JSON.stringify(generateStructuredData("Restaurant")),
       },
-      { property: "og:title", content: "Kemptville Dairy Barn — Ice Cream. Burgers. Good Times." },
       {
-        property: "og:description",
-        content: "Fresh soft serve, loaded poutine and roadside favourites in Kemptville, Ontario.",
+        type: "application/ld+json",
+        children: JSON.stringify(generateStructuredData("Organization")),
       },
     ],
   }),

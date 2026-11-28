@@ -6,6 +6,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { TextMenuSection } from "@/components/site/TextMenuSection";
 import { DirectOrderDiscountBanner } from "@/components/site/DirectOrderDiscountBanner";
 import { IMG, MENU, CATEGORIES, CONTACT } from "@/lib/site-data";
+import { generateMetaTags, generateCanonicalLink, generateStructuredData } from "@/lib/seo-config";
 import img7 from "@/assets/7.jpeg";
 import img8 from "@/assets/8.jpeg";
 import img9 from "@/assets/9.jpeg";
@@ -45,17 +46,64 @@ const COLLAGE = [
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
-    meta: [
-      { title: "The Menu — Kemptville Dairy Barn" },
+    meta: generateMetaTags({
+      title: "Full Menu — Kemptville Dairy Barn | Best Pizza, Ice Cream, Burgers Near Ottawa",
+      description: "Browse our complete menu: soft serve ice cream, sundaes, milkshakes, fresh pizza (pepperoni, cheese, Canadian, all-dressed, vegetarian, meat ball - small, medium, large), loaded poutine with cheese curds, juicy burgers, bacon cheeseburger, hot dogs, fresh cut fries and more. 25% off pizza with direct orders. Order online for pickup or delivery in Kemptville, Ontario through DoorDash or Valley Eats. Best rated comfort food near Ottawa. Open 11 AM - 9 PM daily.",
+      keywords: [
+        "full menu Kemptville", 
+        "food menu near Ottawa", 
+        "burger menu Ontario", 
+        "complete restaurant menu", 
+        "pizza menu Kemptville",
+        "pepperoni pizza menu",
+        "cheese pizza Ontario",
+        "Canadian pizza menu",
+        "all dressed pizza near me",
+        "vegetarian pizza menu Ontario",
+        "meat ball pizza Kemptville",
+        "pizza varieties near me",
+        "small medium large pizza sizes",
+        "fresh pizza toppings menu",
+        "best pizza menu Ontario",
+        "poutine menu near Ottawa",
+        "loaded poutine menu",
+        "authentic Canadian poutine",
+        "ice cream menu near me",
+        "soft serve flavors",
+        "milkshake menu Ontario",
+        "burger varieties menu",
+        "comfort food menu",
+        "roadside food menu",
+        "delivery menu Kemptville",
+        "takeout menu near Ottawa",
+        "online menu ordering",
+        "cheap eats menu",
+        "value menu Ontario"
+      ],
+      ogTitle: "Full Menu — Kemptville Dairy Barn | Pizza, Ice Cream, Poutine & More",
+      ogDescription: "Ice cream, fresh pizza (6 varieties!), loaded poutine, juicy burgers & more. Best rated comfort food near Ottawa. See what you're craving!",
+      canonical: "/menu",
+    }),
+    links: [generateCanonicalLink("/menu")],
+    scripts: [
       {
-        name: "description",
-        content:
-          "Soft serve, sundaes, milkshakes, smoothies, burgers, hot dogs, loaded poutine and fresh cut fries. See what you're craving.",
-      },
-      { property: "og:title", content: "What Are You Craving? — Kemptville Dairy Barn" },
-      {
-        property: "og:description",
-        content: "Ice cream, burgers, poutine, fries, shakes and cold drinks at the barn.",
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Menu",
+          name: "Kemptville Dairy Barn Menu",
+          description: "Full menu featuring ice cream, fresh pizza (pepperoni, cheese, Canadian, all-dressed, vegetarian, meat ball), loaded poutine with cheese curds, juicy burgers, and more comfort food favorites",
+          hasMenuSection: CATEGORIES.map((category) => ({
+            "@type": "MenuSection",
+            name: category,
+            hasMenuItem: MENU.filter((item) => item.category === category).map((item) => ({
+              "@type": "MenuItem",
+              name: item.name,
+              description: item.desc,
+              ...(item.price && { offers: { "@type": "Offer", price: item.price, priceCurrency: "CAD" } }),
+            })),
+          })),
+        }),
       },
     ],
   }),

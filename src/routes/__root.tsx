@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SEO_CONFIG } from "../lib/seo-config";
 
 function NotFoundComponent() {
   return (
@@ -77,14 +78,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: SEO_CONFIG.defaultTitle },
+      { name: "description", content: SEO_CONFIG.defaultDescription },
+      { name: "keywords", content: SEO_CONFIG.keywords.join(", ") },
+      { name: "author", content: SEO_CONFIG.siteName },
+      { property: "og:site_name", content: SEO_CONFIG.siteName },
+      { property: "og:title", content: SEO_CONFIG.defaultTitle },
+      { property: "og:description", content: SEO_CONFIG.defaultDescription },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SEO_CONFIG.siteUrl },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: SEO_CONFIG.twitterHandle },
     ],
     links: [
       {
@@ -92,6 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "canonical", href: SEO_CONFIG.siteUrl },
     ],
   }),
   shellComponent: RootShell,

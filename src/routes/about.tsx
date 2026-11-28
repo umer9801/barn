@@ -7,6 +7,7 @@ import { ImageReveal } from "@/components/site/ImageReveal";
 import { MagneticButton } from "@/components/site/MagneticButton";
 import { Marquee } from "@/components/site/Marquee";
 import { IMG, CONTACT } from "@/lib/site-data";
+import { generateMetaTags, generateCanonicalLink } from "@/lib/seo-config";
 import aboutImage from "@/assets/about.jpg";
 import img1 from "@/assets/1.jpg";
 import img2 from "@/assets/2.jpg";
@@ -36,19 +37,27 @@ import milkshakeImg from "@/assets/milkshake.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
-    meta: [
-      { title: "Our Story — Kemptville Dairy Barn" },
-      {
-        name: "description",
-        content:
-          "From a small roadside stop to a Kemptville favourite. The story behind the soft serve, the poutine and the picnic tables.",
-      },
-      { property: "og:title", content: "Not Just A Food Stop — Kemptville Dairy Barn" },
-      {
-        property: "og:description",
-        content: "The story behind Kemptville's favourite roadside dairy barn.",
-      },
-    ],
+    meta: generateMetaTags({
+      title: "Our Story — Kemptville Dairy Barn | Family-Owned Ice Cream, Pizza & More Since Day One",
+      description: "From a small roadside stop to Kemptville's favourite food destination. Learn about our family-owned business serving fresh ice cream, loaded poutine, hot pizza, juicy burgers and more to generations of locals and travellers. Located on King Street, Kemptville, Ontario. Open 7 days a week.",
+      keywords: [
+        "about Kemptville Dairy Barn", 
+        "family restaurant Kemptville", 
+        "local business Kemptville", 
+        "roadside food Ontario",
+        "family-owned restaurant Ontario",
+        "Kemptville food history",
+        "King Street restaurant",
+        "local pizza shop",
+        "community restaurant Kemptville",
+        "Ontario roadside dining",
+        "fresh food Kemptville"
+      ],
+      ogTitle: "Our Story — Kemptville Dairy Barn | Family Tradition Since Day One",
+      ogDescription: "A family tradition. A community favourite. The story behind Kemptville's roadside dairy barn serving ice cream, pizza & more.",
+      canonical: "/about",
+    }),
+    links: [generateCanonicalLink("/about")],
   }),
   component: About,
 });

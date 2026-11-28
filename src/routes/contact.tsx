@@ -4,6 +4,7 @@ import { ArrowRight, Clock, MapPin, Phone, ShoppingBag } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { ContentCard } from "@/components/site/ContentCard";
 import { CONTACT } from "@/lib/site-data";
+import { generateMetaTags, generateCanonicalLink } from "@/lib/seo-config";
 import img7 from "@/assets/7.jpeg";
 import img8 from "@/assets/8.jpeg";
 import img9 from "@/assets/9.jpeg";
@@ -15,19 +16,39 @@ import pizza3 from "@/assets/pizza3.png";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
-    meta: [
-      { title: "Order Now — Kemptville Dairy Barn" },
-      {
-        name: "description",
-        content:
-          "Order from Kemptville Dairy Barn through DoorDash. Get your favourite ice cream, burgers, pizza and poutine delivered!",
-      },
-      { property: "og:title", content: "Order Now — Kemptville Dairy Barn" },
-      {
-        property: "og:description",
-        content: "Order through DoorDash and get your favourites delivered!",
-      },
-    ],
+    meta: generateMetaTags({
+      title: "Order Now — Kemptville Dairy Barn | Fast Pizza, Ice Cream & Food Delivery Near Ottawa",
+      description: "Order fresh pizza (pepperoni, cheese, Canadian, all-dressed, vegetarian, meat ball), ice cream, burgers, and loaded poutine from Kemptville Dairy Barn. Fast food delivery & pickup through DoorDash and Valley Eats near Ottawa. Call +1-613-716-1606 for direct orders with 25% off pizza! Best rated takeout in Kemptville. Located at 312 King Street, Kemptville, ON. Open 11 AM - 9 PM daily. Order online now!",
+      keywords: [
+        "order online Kemptville near Ottawa", 
+        "fast food delivery Ontario", 
+        "DoorDash Kemptville Ottawa area", 
+        "pizza delivery near me Ottawa",
+        "ice cream delivery Ontario",
+        "Valley Eats Kemptville",
+        "pizza pickup near Ottawa",
+        "order pizza online Kemptville",
+        "25% off pizza deal",
+        "pizza discount near me",
+        "direct order food Kemptville",
+        "cheap pizza delivery",
+        "fast food delivery Ontario",
+        "online ordering near Ottawa",
+        "takeout Kemptville Ontario",
+        "phone order food near me",
+        "quick delivery food",
+        "late night food delivery",
+        "comfort food delivery",
+        "best takeout near Ottawa",
+        "food delivery app Kemptville",
+        "order now near me",
+        "pickup food Kemptville"
+      ],
+      ogTitle: "Order Now — Kemptville Dairy Barn | 25% Off Pizza + Fast Delivery Near Ottawa",
+      ogDescription: "Get fresh pizza, ice cream & comfort food delivered fast! Order through DoorDash, Valley Eats, or call direct for 25% off pizza. Best rated near Ottawa!",
+      canonical: "/contact",
+    }),
+    links: [generateCanonicalLink("/contact")],
   }),
   component: Contact,
 });
