@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { PageShell } from "@/components/site/PageShell";
@@ -91,6 +91,36 @@ export const Route = createFileRoute("/")({
 
 const MARQUEE = ["ICE CREAM", "BURGERS", "POUTINE", "SHAKES", "FRIES", "HOT DOGS"];
 
+const MENU_HIGHLIGHTS = [
+  {
+    index: "01",
+    category: "PIZZA",
+    title: "HOT, FRESH & MADE TO SHARE",
+    description: "From classic cheese and pepperoni to Canadian, all-dressed and veggie favourites.",
+    price: "From $11",
+    image: pizza1,
+    imageClassName: "object-contain p-5",
+  },
+  {
+    index: "02",
+    category: "BURGERS",
+    title: "STACKED YOUR WAY",
+    description: "Juicy patties piled with fresh toppings, melted cheese and crispy bacon.",
+    price: "From $10",
+    image: img8,
+    imageClassName: "object-cover",
+  },
+  {
+    index: "03",
+    category: "POUTINE",
+    title: "CURDS. GRAVY. NO SHORTCUTS.",
+    description: "Golden fries, rich gravy and cheese curds, with loaded favourites on top.",
+    price: "From $11",
+    image: img12,
+    imageClassName: "object-cover",
+  },
+];
+
 function Home() {
   const [active, setActive] = useState(0);
   const parallaxRef = useRef<HTMLDivElement>(null);
@@ -117,6 +147,8 @@ function Home() {
       </div>
 
       <StorySection />
+
+      <MenuHighlightsSection />
 
       {/* CONTENT CARDS - WHY VISIT US */}
       <section className="bg-warm px-5 py-24 sm:px-8 lg:py-32 relative overflow-hidden">
@@ -539,67 +571,91 @@ function Home() {
         </motion.h2>
       </section>
 
-      {/* MENU HIGHLIGHTS */}
-      <section className="bg-charcoal px-5 py-24 text-cream sm:px-8 lg:py-32">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading 
-            eyebrow="Explore our menu" 
-            lines={["WHAT WE DO", "BEST."]} 
-          />
-          
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <ContentCard
-              title="ICE CREAM & SHAKES"
-              description={`"Soft serve swirled high, thick milkshakes you need a spoon for." — The reason families drive from miles away.`}
-              variant="cream"
-              delay={0}
-            />
-            
-            <ContentCard
-              title="BURGERS & PIZZA"
-              description={`"Smashed patties, melted cheese, hot pizza slices." — Classic comfort food done the right way.`}
-              variant="tomato"
-              delay={0.08}
-            />
-            
-            <ContentCard
-              title="POUTINE & FRIES"
-              description={`"Fresh-cut fries, double fried to golden perfection." — Add gravy and curds for the ultimate loaded experience.`}
-              variant="sunny"
-              delay={0.16}
-            />
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-16 flex flex-wrap items-center justify-center gap-4"
-          >
-            <a
-              href={CONTACT.doordashLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="grain group inline-flex items-center gap-3 rounded-full bg-tomato px-10 py-5 font-display text-base font-bold tracking-[0.2em] text-cream shadow-xl transition-all duration-300 hover:scale-105 hover:bg-barn"
-            >
-              <ShoppingBag className="size-5" />
-              ORDER WITH DOORDASH
-              <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href={CONTACT.valleyEatsLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="grain group inline-flex items-center gap-3 rounded-full bg-fresh px-10 py-5 font-display text-base font-bold tracking-[0.2em] text-cream shadow-xl transition-all duration-300 hover:scale-105 hover:bg-fresh/80"
-            >
-              <ShoppingBag className="size-5" />
-              ORDER WITH VALLEY EATS
-              <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-            </a>
-          </motion.div>
-        </div>
-      </section>
     </PageShell>
+  );
+}
+
+function MenuHighlightsSection() {
+  return (
+    <section className="bg-charcoal px-5 py-24 text-cream sm:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading eyebrow="Explore our menu" lines={["FRESH FROM", "THE BARN."]} />
+
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {MENU_HIGHLIGHTS.map((item, index) => (
+            <motion.article
+              key={item.category}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              whileHover={{ y: -8 }}
+              className="group overflow-hidden rounded-3xl bg-cream text-charcoal shadow-xl"
+            >
+              <Link
+                to="/menu"
+                className="block h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tomato"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-warm">
+                  <img
+                    src={item.image}
+                    alt=""
+                    loading="lazy"
+                    className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${item.imageClassName}`}
+                  />
+                  <span className="absolute left-5 top-5 rounded-full bg-cream/95 px-4 py-2 font-display text-xs font-bold tracking-[0.2em] text-charcoal">
+                    {item.category}
+                  </span>
+                </div>
+                <div className="flex min-h-64 flex-col p-6 sm:p-8">
+                  <div className="mb-4 flex items-center justify-between gap-3">
+                    <span className="font-display text-xs font-bold tracking-[0.25em] text-tomato">
+                      {item.index} / 03
+                    </span>
+                    <span className="rounded-full bg-sunny px-3 py-1 font-display text-xs font-bold text-cocoa">
+                      {item.price}
+                    </span>
+                  </div>
+                  <h3 className="hero-type text-3xl leading-tight sm:text-4xl">{item.title}</h3>
+                  <p className="mt-3 flex-1 leading-relaxed text-charcoal/70">{item.description}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 font-display text-xs font-bold tracking-[0.2em] text-tomato transition-all group-hover:gap-3">
+                    EXPLORE THE MENU <ArrowRight className="size-4" />
+                  </span>
+                </div>
+              </Link>
+            </motion.article>
+          ))}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-16 flex flex-wrap items-center justify-center gap-4"
+        >
+          <a
+            href={CONTACT.doordashLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="grain group inline-flex items-center gap-3 rounded-full bg-tomato px-10 py-5 font-display text-base font-bold tracking-[0.2em] text-cream shadow-xl transition-all duration-300 hover:scale-105 hover:bg-barn"
+          >
+            <ShoppingBag className="size-5" />
+            ORDER WITH DOORDASH
+            <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+          </a>
+          <a
+            href={CONTACT.valleyEatsLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="grain group inline-flex items-center gap-3 rounded-full bg-fresh px-10 py-5 font-display text-base font-bold tracking-[0.2em] text-cream shadow-xl transition-all duration-300 hover:scale-105 hover:bg-fresh/80"
+          >
+            <ShoppingBag className="size-5" />
+            ORDER WITH VALLEY EATS
+            <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+          </a>
+        </motion.div>
+      </div>
+    </section>
   );
 }

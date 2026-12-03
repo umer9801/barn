@@ -74,9 +74,9 @@ export function PizzaDiscountPopup() {
                 transition={{ delay: 0.3 }}
                 className="hero-type text-5xl text-cream"
               >
-                40% OFF
+                PIZZA
                 <br />
-                PIZZA!
+                TIME!
               </motion.h2>
             </div>
 
@@ -88,7 +88,7 @@ export function PizzaDiscountPopup() {
                 transition={{ delay: 0.4 }}
                 className="mb-2 text-center text-lg font-display font-bold text-charcoal"
               >
-                Special Offer Just for You!
+                Craving fresh pizza?
               </motion.p>
               
               <motion.p
@@ -97,8 +97,7 @@ export function PizzaDiscountPopup() {
                 transition={{ delay: 0.5 }}
                 className="mb-6 text-center leading-relaxed text-charcoal/80"
               >
-                Get <strong className="text-fresh">40% discount</strong> on all pizza orders 
-                when you order through Valley Eats today!
+                Order your favorites for pickup or delivery through your preferred delivery app.
               </motion.p>
 
               <motion.div
@@ -115,7 +114,7 @@ export function PizzaDiscountPopup() {
                   className="grain group flex w-full items-center justify-center gap-3 rounded-full bg-fresh px-8 py-4 font-display text-sm font-bold tracking-[0.2em] text-cream shadow-lg transition-all duration-300 hover:scale-105 hover:bg-fresh/80"
                 >
                   <ShoppingBag className="size-5" />
-                  ORDER ON VALLEY EATS (40% OFF)
+                  ORDER ON VALLEY EATS
                   <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
                 </a>
 
@@ -139,14 +138,6 @@ export function PizzaDiscountPopup() {
                 </button>
               </motion.div>
 
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.7 }}
-                className="mt-4 text-center text-xs text-charcoal/50"
-              >
-                Limited time offer. Valid on Valley Eats orders only.
-              </motion.p>
             </div>
           </motion.div>
         </>

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: generateMetaTags({
       title: "Order Now — Kemptville Dairy Barn | Fast Pizza, Ice Cream & Food Delivery Near Ottawa",
-      description: "Order fresh pizza (pepperoni, cheese, Canadian, all-dressed, vegetarian, meat ball), ice cream, burgers, and loaded poutine from Kemptville Dairy Barn. Fast food delivery & pickup through DoorDash and Valley Eats near Ottawa. Call +1-613-716-1606 for direct orders with 25% off pizza! Best rated takeout in Kemptville. Located at 312 King Street, Kemptville, ON. Open 11 AM - 9 PM daily. Order online now!",
+      description: "Order fresh pizza (pepperoni, cheese, Canadian, all-dressed, vegetarian, meat ball), ice cream, burgers, and loaded poutine from Kemptville Dairy Barn. Fast food delivery & pickup through DoorDash and Valley Eats near Ottawa. Call +1 613 258 7000 for direct orders with 25% off pizza! Best rated takeout in Kemptville. Located at 312 King Street, Kemptville, ON. Open 11 AM - 9 PM daily. Order online now!",
       keywords: [
         "order online Kemptville near Ottawa", 
         "fast food delivery Ontario", 

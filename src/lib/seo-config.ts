@@ -16,7 +16,7 @@ export const SEO_CONFIG = {
       postalCode: "K0G 1J0",
       addressCountry: "CA",
     },
-    phone: "+1-613-716-1606",
+    phone: "+1 613 258 7000",
     priceRange: "$$",
     servesCuisine: ["American", "Fast Food", "Ice Cream", "Pizza", "Canadian"],
     openingHours: "Mo-Su 11:00-21:00",
